@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/instrument}
+    username: ${USERNAME_DB}
+    password: ${PASSWORD_DB}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  cache:
+    type: caffeine
+    caffeine:
+      spec: expireAfterWrite=5m,maximumSize=200
+  flyway:
+    enabled: true
+
+# Alpha Vantage API configuration
+alpha-vantage:
+  api-key: ${ALPHA_KEY}
+
+# JWT configuration
+app:
+  jwt:
+    secret: oN0Zf4It3cshM6zJ+1gQdR9s1v9ZJwqVx/4dR7hX1Mw=
+    expiration: 3600000

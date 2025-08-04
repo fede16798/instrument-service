@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:15
+    container_name: instrument_db
+    environment:
+      POSTGRES_DB: instrument
+      POSTGRES_USER: ${YOUR_USERNAME}
+      POSTGRES_PASSWORD: ${YOUR_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: instrument_service
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instrument
+      SPRING_DATASOURCE_USERNAME: ${YOUR_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${YOUR_PASSWORD}
+      ALPHA_VANTAGE_API_KEY: ${ALPHA_VANTAGE_API_KEY:-${YOUR_ALPHA_KEY}}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-${YOUR_SECRET_KEY}}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
